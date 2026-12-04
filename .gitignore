@@ -1,0 +1,22 @@
+# Java
+*.class
+target/
+build/
+out/
+
+# IDEs
+nbproject/private/
+.idea/
+*.iml
+.vscode/
+
+# Sistema
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Archivos temporales de Word
+~$*
+
+# Documentos Word (solo se suben los PDF)
+*.docx
