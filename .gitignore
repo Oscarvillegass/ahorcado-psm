@@ -20,3 +20,8 @@ desktop.ini
 
 # Documentos Word (solo se suben los PDF)
 *.docx
+
+# Eclipse / Spring Tool Suite
+.project
+.classpath
+.settings/
