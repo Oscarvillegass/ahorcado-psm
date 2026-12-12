@@ -44,7 +44,7 @@ public class Partida {
 		return acierto;
 	}
 
-	public boolean palabraCompleta() {
+	public boolean haGanado() {
 		for (int i = 0; i < descubiertas.length; i++) {
 			if (!descubiertas[i]) {
 				return false;
@@ -52,6 +52,18 @@ public class Partida {
 		}
 		return true;
 	}
+	
+	public boolean haPerdido() {
+        return fallos >= MAX_FALLOS;
+    }
+
+    public boolean haTerminado() {
+        return haGanado() || haPerdido();
+    }
+
+    public String getPalabra() {
+        return palabra;
+    }
 
 	public int getFallos() {
 		return fallos;
