@@ -2,12 +2,16 @@ package ahorcado;
 
 public class Partida {
 
+	public static final int MAX_FALLOS = 6;
+
 	private final String palabra;
 	private final boolean[] descubiertas;
+	private int fallos;
 
 	public Partida(String palabra) {
 		this.palabra = palabra.toUpperCase();
 		this.descubiertas = new boolean[this.palabra.length()];
+		this.fallos = 0;
 	}
 
 	public String getPalabraOculta() {
@@ -34,6 +38,9 @@ public class Partida {
 				acierto = true;
 			}
 		}
+		if (!acierto) {
+			fallos++;
+		}
 		return acierto;
 	}
 
@@ -44,5 +51,9 @@ public class Partida {
 			}
 		}
 		return true;
+	}
+
+	public int getFallos() {
+		return fallos;
 	}
 }
