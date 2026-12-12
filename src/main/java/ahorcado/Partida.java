@@ -11,7 +11,7 @@ public class Partida {
 	}
 
 	public String getPalabraOculta() {
-		StringBuilder sb = new StringBuilder(); //Para ir añadiendo letras y guiones
+		StringBuilder sb = new StringBuilder(); // Para ir añadiendo letras y guiones
 		for (int i = 0; i < palabra.length(); i++) {
 			if (i > 0) {
 				sb.append(' ');
@@ -23,5 +23,26 @@ public class Partida {
 			}
 		}
 		return sb.toString();
+	}
+
+	public boolean probarLetra(char letra) {
+		char buscada = Character.toUpperCase(letra);
+		boolean acierto = false;
+		for (int i = 0; i < palabra.length(); i++) {
+			if (palabra.charAt(i) == buscada) {
+				descubiertas[i] = true;
+				acierto = true;
+			}
+		}
+		return acierto;
+	}
+
+	public boolean palabraCompleta() {
+		for (int i = 0; i < descubiertas.length; i++) {
+			if (!descubiertas[i]) {
+				return false;
+			}
+		}
+		return true;
 	}
 }
