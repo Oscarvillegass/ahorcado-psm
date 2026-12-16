@@ -1,0 +1,11 @@
+ESTIMACION v1.1 - Planning 16-12-2026
+Por analogia con el tiempo real de la issue mas parecida de la v1.0.
+
+#6          35 min --> #2 (33)pedir y ocultar la palabra, alternar turnos
+#7          30 min --> #5 (6)bucle al mejor de cinco, marcador y ganador
+#8          15 min --> #3 (15)controlar letras ya probadas
+#9          10 min --> Test (7)regresion de la v1.0
+Planning    10 min --> 7
+Postmortem  15 min --> 13
+Total      115 min  (v1.0: 114 registrados, ~150 reales)
+
