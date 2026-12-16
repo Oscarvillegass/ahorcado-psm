@@ -4,6 +4,9 @@ import java.util.Scanner;
 
 public class Ahorcado {
 
+	private static final int PARTIDAS = 5;
+	private static final int VICTORIAS_PARA_GANAR = 3;
+
 	public static void main(String[] args) {
 		Scanner teclado = new Scanner(System.in);
 
@@ -30,18 +33,23 @@ public class Ahorcado {
 	}
 
 	private static void jugarDosJugadores(Scanner teclado) {
+		String[] nombres = new String[2];
+		int[] puntos = new int[2];
+
 		System.out.print("Nombre del jugador 1: ");
-		String jugador1 = teclado.nextLine().trim();
+		nombres[0] = teclado.nextLine().trim();
 		System.out.print("Nombre del jugador 2: ");
-		String jugador2 = teclado.nextLine().trim();
+		nombres[1] = teclado.nextLine().trim();
 
-		String propone = jugador1;
-		String adivina = jugador2;
-		String respuesta = "s";
+		int propone = 0; // Posicion del jugador que propone la palabra (0 o 1)
+		int numPartida = 1;
 
-		while (respuesta.equalsIgnoreCase("s")) {
+		while (puntos[0] < VICTORIAS_PARA_GANAR && puntos[1] < VICTORIAS_PARA_GANAR) {
+			int adivina = 1 - propone;
+
 			System.out.println();
-			System.out.println(propone + " escribe la palabra. " + adivina + " no mires.");
+			System.out.println("Partida " + numPartida + " de " + PARTIDAS);
+			System.out.println(nombres[propone] + " escribe la palabra. " + nombres[adivina] + " no mires.");
 			String palabra = pedirPalabra(teclado);
 
 			// Lineas en blanco para que no se vea la palabra
@@ -49,26 +57,33 @@ public class Ahorcado {
 				System.out.println();
 			}
 
-			System.out.println(adivina + ", te toca adivinar.");
+			System.out.println(nombres[adivina] + ", te toca adivinar.");
 			Partida partida = new Partida(palabra);
 			boolean ganaAdivina = jugarPartida(partida, teclado);
 
 			if (ganaAdivina) {
-				System.out.println("Gana " + adivina + ".");
+				puntos[adivina]++;
+				System.out.println("Gana " + nombres[adivina] + ".");
 			} else {
-				System.out.println("Gana " + propone + ".");
+				puntos[propone]++;
+				System.out.println("Gana " + nombres[propone] + ".");
 			}
 
-			// Cambiar los roles para la siguiente partida
-			String aux = propone;
-			propone = adivina;
-			adivina = aux;
+			System.out.println("Marcador: " + nombres[0] + " " + puntos[0] + " - " + puntos[1] + " " + nombres[1]);
 
-			System.out.print("Otra partida? (s/n): ");
-			respuesta = teclado.nextLine().trim();
+			// Cambiar los roles para la siguiente partida
+			propone = adivina;
+			numPartida++;
 		}
 
-		System.out.println("Fin del juego.");
+		int ganador;
+		if (puntos[0] > puntos[1]) {
+			ganador = 0;
+		} else {
+			ganador = 1;
+		}
+		System.out.println();
+		System.out.println(nombres[ganador] + " gana el enfrentamiento " + puntos[0] + " - " + puntos[1] + ".");
 	}
 
 	private static boolean jugarPartida(Partida partida, Scanner teclado) {
