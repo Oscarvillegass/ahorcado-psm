@@ -1,0 +1,43 @@
+Medición de tamaño - Ahorcado v1.1
+
+1. LOC (cloc 2.12)
+Comando ejecutado: cloc src/main/java --include-lang=Java
+
+-------------------------------------------------------------------------------
+Language                     files          blank        comment           code
+-------------------------------------------------------------------------------
+Java                             4             48             10            251
+-------------------------------------------------------------------------------
+SUM:                             4             48             10            251
+-------------------------------------------------------------------------------
+
+LOC por versión (v1.1): 251
+Crecimiento respecto a v1.0: 251 - 163 = 88 LOC (+54 %)
+
+2. Cambio respecto a v1.0 (cloc 2.12 --diff --ignore-whitespace, tag v1.0 frente a v1.1)
+Iguales: 159   Modificadas: 3   Añadidas: 89   Borradas: 1
+
+3. Clases y métodos (recuento manual)
+Criterio: clases e interfaces declaradas en src/main/java (incluidas las internas)
+y métodos declarados (incluidos los constructores escritos).
+
+Clase         Métodos  Detalle
+Ahorcado      7        main, jugarDosJugadores, jugarPartida, mostrarEstado,
+                       pedirLetra, pedirPalabra, esValida
+Partida       9        Partida (constructor), getPalabraOculta, probarLetra, haGanado,
+                       haPerdido, haTerminado, getPalabra, yaProbada, getFallos
+Diccionario   1        elegirPalabra
+Dibujo        1        obtener
+
+Número de clases por versión (v1.1): 4
+Número de métodos por versión (v1.1): 18
+
+4. Contabilidad de tamaño en Process Dashboard (PSP0.1, columna Actual)
+Base (B): 163
+Deleted (D): 1
+Modified (M): 3
+Added (A): 89
+Reused (R): 0
+Added and Modified (A+M): 92
+Total Size (T): 251
+Total New Reusable: 0
