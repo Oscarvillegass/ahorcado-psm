@@ -91,7 +91,9 @@ public class Ahorcado {
 
 		while (!partida.haTerminado()) {
 			char letra = pedirLetra(teclado);
-			if (partida.probarLetra(letra)) {
+			if (partida.yaProbada(letra)) {
+				System.out.println("Ya has probado esa letra.");
+			} else if (partida.probarLetra(letra)) {
 				System.out.println("Acierto!");
 			} else {
 				System.out.println("Fallo. Fallos: " + partida.getFallos() + "/" + Partida.MAX_FALLOS);
